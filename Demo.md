@@ -2,7 +2,7 @@ To demonstrate the use of our methods, multiple demo scenarios involving the Lea
 
 Make sure that the [installation instructions](Installation) have been followed and the workspace is built.
 
-For all simulations, you should see the network prediction visualized in rviz (remember to set `rviz_en` to `true` in `rmf_sim.launch`). The green markers correspond to the estimated trajectory endpoints of safe action sequences while the blue marker with an arrow denotes the estimated trajectory endpoint of the chosen action sequence.
+For all simulations, you can see the network prediction visualized in rviz by setting `rviz_en` to `true` in `rmf_sim.launch`. The green markers correspond to the estimated trajectory endpoints of safe action sequences while the blue marker with an arrow denotes the estimated trajectory endpoint of the chosen action sequence.
 
 TODO: add the image of CPN prediction (from IJRR)
 
@@ -17,11 +17,11 @@ EVALUATE_MODE = True
 RUN_IN_SIM = True
 ```
 
-If using Tensorflow model for inference, set `COLLISION_USE_TENSORRT = False` and update the path to the weight files (.hdf5 files) in `CPN_TF_CHECKPOINT_PATH`.
+If using CPN's Tensorflow model for inference, set `COLLISION_USE_TENSORRT = False` and update the path to the weight files (.hdf5 files) in `CPN_TF_CHECKPOINT_PATH`.
 
-If using TensorRT model for inference (highly recommended since it will speed up the inference!), set `COLLISION_USE_TENSORRT = True` and update the path to the weight folders (containing .trt files) in `CPN_TRT_CHECKPOINT_PATH`. You can follow the instructions here [Link](https://github.com/ntnu-arl/ORACLE/wiki/Training#5-optimize-the-network-for-inference-speed-with-tensorrt-optional) to convert the provided .hdf5 files to .trt files. **Note**: for multi-GPU systems, you may need to `export CUDA_VISIBLE_DEVICES=0` to run TensorRT, otherwise you can get some runtime errors.
+If using CPN's TensorRT model for inference (highly recommended since it will speed up the inference!), set `COLLISION_USE_TENSORRT = True` and update the path to the weight folders (containing .trt files) in `CPN_TRT_CHECKPOINT_PATH`. You can follow the instructions here [Link](https://github.com/ntnu-arl/ORACLE/wiki/Training#5-optimize-the-network-for-inference-speed-with-tensorrt-optional) to convert the provided .hdf5 files to .trt files. **Note**: for multi-GPU systems, you may need to `export CUDA_VISIBLE_DEVICES=0` to run TensorRT, otherwise you can get some runtime errors.
 
-We provide the `config_gazebo_corridor_oracle.py` for this simulation in the `config_files` folder, you can just copy-paste its content to `config.py`.
+We provide an example config file, `config_gazebo_corridor_oracle.py`, for this simulation in the `config_files` folder. You can just copy-paste its content to `config.py`.
 
 Change the `world_file` argument in `rmf_sim.launch` to choose the testing environment. We provide some testing environments in `rmf_sim/worlds/new_3_5m_5m_env[i].world`. An indicative environment is visualized in the above figure and has dimensions of $\text{width} \times \text{length} \times \text{height} = 60\times 100 \times 9~\textrm{m}$. Each such environment consists of two parts: the first part contains multiple cylinder-like obstacles with a diameter of about $1~\textrm{m}$, distributed according to a Poisson disc sampling with a density of $\delta_1=3.5~\textrm{m}$, and the second part includes obstacles with different shapes, also following a Poisson disc sampling with a density of $\delta_2=5~\textrm{m}$.
 
@@ -52,11 +52,11 @@ EVALUATE_MODE = True
 RUN_IN_SIM = True
 ```
 
-If using Tensorflow model for inference, set `COLLISION_USE_TENSORRT = False` and update the path to the weight files (.hdf5 files) in `seVAE_CPN_TF_CHECKPOINT_PATH`.
+If using CPN's Tensorflow model for inference, set `COLLISION_USE_TENSORRT = False` and update the path to the weight files (.hdf5 files) in `seVAE_CPN_TF_CHECKPOINT_PATH`.
 
-If using TensorRT model for inference (highly recommended since it will speed up the inference!), set `COLLISION_USE_TENSORRT = True` and update the path to the weight folders (containing .trt files) in `seVAE_CPN_TRT_CHECKPOINT_PATH`. You can follow the instructions here [Link](https://github.com/ntnu-arl/ORACLE/wiki/Training#5-optimize-the-network-for-inference-speed-with-tensorrt-optional) to convert the provided .hdf5 files to .trt files. **Note**: for multi-GPU systems, you may need to `export CUDA_VISIBLE_DEVICES=0` to run TensorRT, otherwise you can get some runtime errors.
+If using CPN's TensorRT model for inference (highly recommended since it will speed up the inference!), set `COLLISION_USE_TENSORRT = True` and update the path to the weight folders (containing .trt files) in `seVAE_CPN_TRT_CHECKPOINT_PATH`. You can follow the instructions here [Link](https://github.com/ntnu-arl/ORACLE/wiki/Training#5-optimize-the-network-for-inference-speed-with-tensorrt-optional) to convert the provided .hdf5 files to .trt files. **Note**: for multi-GPU systems, you may need to `export CUDA_VISIBLE_DEVICES=0` to run TensorRT, otherwise you can get some runtime errors.
 
-We provide the `config_gazebo_corridor_sevae_oracle.py` for this simulation in the `config_files` folder, you can just copy-paste its content to `config.py`.
+We provide an example config file, `config_gazebo_corridor_sevae_oracle.py`, for this simulation in the `config_files` folder. You can just copy-paste its content to `config.py`.
 
 Run in one terminal (NOT in `conda` virtual environment)
 ```
@@ -84,9 +84,194 @@ rosservice call /start_planner "{}"
 
 ## Simulation 3: ORACLE in Flightmare environments
 
+TODO: add Flightmare image (forest and object)
+
+### Setup Flighmare repo
+Follow the instructions here [Link](https://github.com/ntnu-arl/agile_autonomy/tree/oracle_integrate) to create and build the workspace for agile_autonomy. **Note**: please use the branch `oracle_integrate` of `agile_autonomy` to interface Flightmare with ORACLE. We modify the original `agile_autonomy` code base to collect more flight metrics and add noise to the ground-truth depth image and the robot's velocity estimate, as well as increase the default test trajectory length.
+```
+git clone git@github.com:uzh-rpg/agile_autonomy.git -b oracle_integrate
+```
+
+### Launch Flightmare
+
+To launch Flightmare, open a terminal and type
+```
+cd agile_autonomy_ws
+source catkin_aa/devel/setup.bash
+roslaunch agile_autonomy simulation_oracle.launch
+```
+
+### Setup and launch ORACLE
+In the `config.py` file, set the following parameters
+```
+PLANNING_TYPE = 0
+EVALUATE_MODE = True
+RUN_IN_SIM = True
+SIM_USE_FLIGHTMARE = True
+SIM_DEPTH_TOPIC = '/delta/agile_autonomy/unity_depth'
+```
+
+We provide an example config file, `config_flightmare_oracle.py`, for this simulation in the `config_files` folder. You can just copy-paste its content to `config.py`.
+
+**Note**: Please change the `EXPERT_FOLDER` in `config.py` to match the path to the `agile_autonomy/data_generation/data/` folder in your system.
+
+To launch ORACLE, open another terminal and run
+```
+# conda activate oracle_env
+source PATH_TO_lmf_sim_ws/devel/setup.bash
+source PATH_TO_ros_stuff_ws/devel/setup.bash # only if your ROS version < Noetic
+python evaluate/evaluate.py
+```
+
+Lastly, call the service to start the planner as in [Simulation 1](https://github.com/ntnu-arl/ORACLE/wiki/Demo#simulation-1-oracle-in-obstacle-filled-corridors-in-gazebo).
+
+### How to run ORACLE with Semi Global Matching (SGM) depth images in Flightmare
+
+To use ORACLE with the SGM depth images, update in `config.py`
+```
+SIM_DEPTH_TOPIC = '/delta/agile_autonomy/sgm_depth'
+```
+
+Moreover, in `agile_autonomy/data_generation/agile_autonomy/parameters/flightmare_oracle.yaml`, update
+```
+perform_sgm: true
+```
+
+### How to vary the Flightmare environments
+
+* To spawn objects instead of trees in Flightmare, in `agile_autonomy/data_generation/agile_autonomy/parameters/flightmare_oracle.yaml`, edit
+```
+unity:
+  spawn_trees: false
+  spawn_objects: true
+```
+
+* To change the spacing of obstacles in Flightmare, update the `SPACING` variable in `config.py`.
+
 ## Simulation 4: seVAE-ORACLE in Flightmare environments
 
-## Simulation 5: A-ORACLE in gallery environments in Gazebo
+To set up and launch Flightmare, please follow the instructions in [Simulation 3](https://github.com/ntnu-arl/ORACLE/wiki/Demo#simulation-3-oracle-in-flightmare-environments).
+
+### Setup and launch seVAE-ORACLE
+In the `config.py` file, set the following parameters
+```
+PLANNING_TYPE = 1
+EVALUATE_MODE = True
+RUN_IN_SIM = True
+SIM_USE_FLIGHTMARE = True
+```
+
+We provide an example config file, `config_flightmare_sevae_oracle.py`, for this simulation in the `config_files` folder. You can just copy-paste its content to `config.py`.
+
+**Note**: Please change the `EXPERT_FOLDER` in `config.py` to match the path to the `agile_autonomy/data_generation/data/` folder in your system.
+
+In another terminal, run the seVAE node (TODO: check with Mihir K, where to update the depth topic?)
+```
+# conda activate ???
+python vae_node.py --sim=True
+```
+
+In a separate terminal, execute the CPN node
+```
+# conda activate oracle_env
+source PATH_TO_lmf_sim_ws/devel/setup.bash
+source PATH_TO_ros_stuff_ws/devel/setup.bash # only if your ROS version < Noetic
+python evaluate/evaluate.py
+```
+
+Lastly, call the service to start the planner as in [Simulation 1](https://github.com/ntnu-arl/ORACLE/wiki/Demo#simulation-1-oracle-in-obstacle-filled-corridors-in-gazebo).
+
+### How to run seVAE-ORACLE with Semi Global Matching (SGM) depth images in Flightmare
+
+To use seVAE-ORACLE with the SGM depth images, TODO: check with Mihir K where to update depth topic
+
+Moreover, in `agile_autonomy/data_generation/agile_autonomy/parameters/flightmare_oracle.yaml`, update
+```
+perform_sgm: true
+```
+
+### How to vary the Flightmare environments
+
+Please check [Simulation 3](https://github.com/ntnu-arl/ORACLE/wiki/Demo#simulation-3-oracle-in-flightmare-environments).
+
+## Simulation 5: A-ORACLE in art gallery environments in Gazebo
+
+TODO: add image of env
+
+TODO: add image of example prediction
+
+In this simulation, we deploy A-ORACLE in art gallery environments for the visually attentive navigation task. A visual saliency detection method [Link](https://github.com/GeeeG/VOCUS2/tree/master) is deployed to provide the detection mask for A-ORACLE (intrinsic motivation). Both the CPN and the IPN will be utilized in this experiment to determine the best action sequence. We provide the world files of art gallery environments with different density levels (sparse, average, dense) in `rmf_sim/worlds/sim_vsep_..._env.world`, please update the `world_file` argument in `rmf_sim_saliency.launch` to choose the testing environment.
+
+In the `config.py` file, set the following parameters
+```
+PLANNING_TYPE = 2
+EVALUATE_MODE = True
+RUN_IN_SIM = True
+```
+
+For choosing the inference type of CPN, please check [Simulation 1](https://github.com/ntnu-arl/ORACLE/wiki/Demo#simulation-1-oracle-in-obstacle-filled-corridors-in-gazebo).
+
+If using IPN's Tensorflow model for inference, set `INFOGAIN_USE_TENSORRT = False` and update the path to the weight file (.hdf5 files) in `IPN_TF_CHECKPOINT_PATH`.
+
+If using IPN's TensorRT model for inference (highly recommended since it will speed up the inference!), set `INFOGAIN_USE_TENSORRT = True` and update the path to the weight folder (containing .trt files) in `IPN_TRT_CHECKPOINT_PATH`. You can follow the instructions here [Link](https://github.com/ntnu-arl/ORACLE/wiki/Training#5-optimize-the-network-for-inference-speed-with-tensorrt-optional) to convert the provided .hdf5 files to .trt files. **Note**: for multi-GPU systems, you may need to `export CUDA_VISIBLE_DEVICES=0` to run TensorRT, otherwise you can get some runtime errors.
+
+We provide an example config file, `config_gazebo_gallery_a_oracle.py`, for this simulation in the `config_files` folder. You can just copy-paste its content to `config.py`.
+
+Additionally, please enable (uncomment) the RGB camera_macro in `rmf_sim/rmf_sim/rotors/urdf/delta.gazebo`. TODO: update path when creating new rmf_sim repo.
+
+Run in one terminal (NOT in `conda` virtual environment)
+```
+roslaunch rmf_sim rmf_sim_saliency.launch
+```
+
+In another terminal, run
+```
+# conda activate oracle_env
+source PATH_TO_lmf_sim_ws/devel/setup.bash
+source PATH_TO_ros_stuff_ws/devel/setup.bash # only if your ROS version < Noetic
+python evaluate/evaluate.py
+```
+
+Lastly, call the service to start the planner as in [Simulation 1](https://github.com/ntnu-arl/ORACLE/wiki/Demo#simulation-1-oracle-in-obstacle-filled-corridors-in-gazebo).
 
 ## Simulation 6: A-ORACLE in subway environments in Gazebo
-Download the YOLO weight file from this [Link](https://drive.google.com/file/d/1NwWFtieJOcdtLECwzlA2eS_qN96iyXfB/view?usp=sharing) and place it in `darknet_ros/darknet_ros/yolo_network_config/weights/` folder
+
+TODO: add images of subway
+
+In this simulation, we deploy A-ORACLE in subway environments for the visually attentive navigation task. YOLO object detection method [Link](https://pjreddie.com/darknet/yolo/) is deployed to provide the detection mask for A-ORACLE (extrinsic motivation). Both the CPN and the IPN will be utilized in this experiment to determine the best action sequence. We provide the world files of subway environments where the objects of interest (red backpacks in this case) are placed randomly in `rmf_sim/worlds/urban_station_red_env....world`, please update the `world_file` argument in `rmf_sim.launch` to choose the testing environment.
+
+In the `config.py` file, set the following parameters
+```
+PLANNING_TYPE = 2
+EVALUATE_MODE = True
+RUN_IN_SIM = True
+```
+
+Please follow the instructions in [Simulation 1](https://github.com/ntnu-arl/ORACLE/wiki/Demo#simulation-1-oracle-in-obstacle-filled-corridors-in-gazebo) and [Simulation 5](https://github.com/ntnu-arl/ORACLE/wiki/Demo#simulation-5-a-oracle-in-gallery-environments-in-gazebo) to choose the inference type for CPN and IPN.
+
+We provide an example config file, `config_gazebo_subway_a_oracle.py`, for this simulation in the `config_files` folder. You can just copy-paste its content to `config.py`.
+
+Additionally, please enable (uncomment) the RGB camera_macro in `rmf_sim/rmf_sim/rotors/urdf/delta.gazebo`. TODO: update path when creating new rmf_sim repo.
+
+For running YOLO, please download the YOLO weight file from this [Link](https://drive.google.com/file/d/1NwWFtieJOcdtLECwzlA2eS_qN96iyXfB/view?usp=sharing) and place it in `darknet_ros/darknet_ros/yolo_network_config/weights/` folder. This is the weight that is trained for the DARPA Subterranean
+Challenge by Team CERBERUS [Link](https://www.science.org/doi/10.1126/scirobotics.abp9742).
+
+Run in one terminal (NOT in `conda` virtual environment)
+```
+roslaunch rmf_sim rmf_sim.launch
+```
+
+In another terminal, launch the YOLO node
+```
+roslaunch darknet_ros darknet_ros.launch
+```
+
+In a separate terminal, type
+```
+# conda activate oracle_env
+source PATH_TO_lmf_sim_ws/devel/setup.bash
+source PATH_TO_ros_stuff_ws/devel/setup.bash # only if your ROS version < Noetic
+python evaluate/evaluate.py
+```
+
+Lastly, call the service to start the planner as in [Simulation 1](https://github.com/ntnu-arl/ORACLE/wiki/Demo#simulation-1-oracle-in-obstacle-filled-corridors-in-gazebo).
