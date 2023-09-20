@@ -2,7 +2,9 @@
 
 TODO
 
-## 2) Generate training data: 
+## 2) Generate training data
+
+TODO: add images of training envs for ORACLE and seVAE
 
 Set `EVALUATE_MODE = False` and `RUN_IN_SIM = True` in `config.py` file.
 
@@ -22,7 +24,7 @@ python generate/generate_data_info_gain.py --save_path=path_to_folder
 
 If `--save_path` is not specified, the default path in `common_flags.py` is used.
 
-## 3) Process the training data:
+## 3) Process the training data
 
 Set `TRAIN_INFOGAIN = False` (for generating ORACLE data) or `True` (for labeling A-ORACLE data with Voxblox) in `config.py` file.
 
@@ -41,21 +43,21 @@ If `--load_path` or `--save_tf_path` is not specified, the default path in `comm
 The tfrecord files created from `data_processing.py` are saved in `save_tf_path`. \
 Split the tfrecord files into 2 folders for training and validation (80/20 ratio).
 
-## 4) Train the network:
+## 4) Train the network
 
-Train ORACLE (collision prediction):
+Train ORACLE (collision prediction): the training typically takes around 200-300 epochs to converge to a good network.
 ```
 # conda activate oracle_env
 python train/training.py --training_type=0 --train_tf_folder=path_to_folder --validate_tf_folder=path_to_folder --model_save_path=path_to_folder
 ```
 
-Train seVAE-ORACLE (collision prediction):
+Train seVAE-ORACLE (collision prediction): the training typically takes around 500 epochs to converge to a good network.
 ```
 # conda activate oracle_env
 python train/training.py --training_type=1 --train_tf_folder=path_to_folder --validate_tf_folder=path_to_folder --model_save_path=path_to_folder
 ```
 
-or train Attentive ORACLE (info-gain prediction):
+or train Attentive ORACLE (info-gain prediction): the training typically takes around 200-300 epochs to converge to a good network.
 ```
 # conda activate oracle_env
 python train/training.py --training_type=2 --train_tf_folder=path_to_folder --validate_tf_folder=path_to_folder --model_save_path=path_to_folder
