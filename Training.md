@@ -1,5 +1,7 @@
 ## 1) Match the dynamics of your drone with the Gazebo model
 
+TODO
+
 ## 2) Generate training data: 
 
 Set `EVALUATE_MODE = False` and `RUN_IN_SIM = True` in `config.py` file.
