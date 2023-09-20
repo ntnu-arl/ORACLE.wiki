@@ -27,3 +27,4 @@ For specific instructions please visit the respective pages:
 3. [Parameters](Parameters)
 4. [Interface](Interface)
 5. [Experimental results](Experiments)
+6. [Training navigation policy for your own drone](Training)
