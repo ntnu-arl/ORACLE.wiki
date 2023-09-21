@@ -69,7 +69,7 @@ If `--train_tf_folder` or `--validate_tf_folder` or `--model_save_path` is not s
 
 **Note**: For multi-GPU systems, you may need to `export CUDA_VISIBLE_DEVICES=0` to run TensorRT, otherwise you can get some runtime errors.
 
-Set the path to the .hdf5 file using `--checkpoint_path` when calling python scripts in `optimize` folder. The resulting .trt or .onnx files will be created in the main folder of this package.
+Set the path to the .hdf5 file using `--checkpoint_path` when calling Python scripts in the `optimize` folder. The resulting .trt or .onnx files will be created in the main folder of this package. Please copy these .trt files to a folder listed in `CPN_TRT_CHECKPOINT_PATH` (ORACLE) or `seVAE_CPN_TRT_CHECKPOINT_PATH` (seVAE-ORACLE) or `IPN_TRT_CHECKPOINT_PATH` (A-ORACLE).
 
 ### ORACLE
 
