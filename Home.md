@@ -1,11 +1,11 @@
 # (Visually-Attentive) Uncertainty-Aware Navigation Using Deep Neural Networks
 
-Welcome to the ORACLE wiki!
+Welcome to the wiki for ORACLE-family of methods!
 
 This wiki will guide you through the installation and running of the package along with documentation of the package. 
 
 ## Method Overview
-A family of learning-based methods for (Visually-Attentive) Uncertainty-Aware Navigation is presented in this repo, including ORACLE, A-ORACLE, and seVAE-ORACLE. The overview of the architectures of these methods are given below:
+A family of learning-based methods for (Visually-Attentive) Uncertainty-Aware Navigation is presented in this repo, including ORACLE, A-ORACLE, and seVAE-ORACLE. An overview of the architectures of these methods is given below:
 
 ![ORACLE_overview](images/IJRR_ORACLE_approach.png)
 
@@ -24,7 +24,7 @@ This open-source release is based upon work supported by a) the **Research Counc
 For specific instructions please visit the respective pages:
 1. [Installation](Installation)
 2. [Demo Simulation](Demo)
-3. [Parameters](Parameters)
-4. [Interface](Interface)
-5. [Experimental results](Experiments)
+3. [Experimental results](Experiments)
+4. [Parameters](Parameters)
+5. [Interface](Interface)
 6. [Training navigation policy for your own drone](Training)
