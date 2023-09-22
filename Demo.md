@@ -275,3 +275,19 @@ python evaluate/evaluate.py
 ```
 
 Lastly, call the service to start the planner as in [Simulation 1](https://github.com/ntnu-arl/ORACLE/wiki/Demo#simulation-1-oracle-in-obstacle-filled-corridors-in-gazebo).
+
+## Using custom world
+Any world file compatible with Gazebo can be used with the simulation setup as follows:
+- Add the following line to the world file:
+    ```xml
+    <plugin filename="librotors_gazebo_ros_interface_plugin.so" name="ros_interface_plugin"/>
+    ```
+- Additionally, inside the `physics` tag of the world file, add [these lines](https://github.com/ntnu-arl/rmf_sim/blob/758fbb434f4614f428aa29daf7187e430df02612/rmf_sim/worlds/new_3_5m_5m_env1.world#L208-L210) **TODO** update hyperlink when create new repo
+    ```xml
+    <max_step_size>0.005</max_step_size>
+    <real_time_factor>1.0</real_time_factor>
+    <real_time_update_rate>200</real_time_update_rate>
+    ```
+
+- Set the `world_file` parameter in the launch file as done [here](https://github.com/ntnu-arl/rmf_sim/blob/758fbb434f4614f428aa29daf7187e430df02612/rmf_sim/launch/rmf_sim.launch#L16). **TODO** update hyperlink when create new repo
+- Append the path to the models used in the world to the `GAZEBO_MODEL_PATH` as done [here](https://github.com/ntnu-arl/rmf_sim/blob/758fbb434f4614f428aa29daf7187e430df02612/rmf_sim/launch/rmf_sim.launch#L13). **TODO** update hyperlink when create new repo
