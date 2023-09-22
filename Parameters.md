@@ -49,50 +49,31 @@
 #### Collision cost
 - `DEADEND_COL_SCORE_THRESHOLD_HIGH`: when the collision cost of the safest action sequence is greater than this threshold, a dead-end is detected and we allow the robot to _yaw in one spot_ to find a new free direction
 - `DEADEND_COL_SCORE_THRESHOLD_LOW`: the robot can exit the _yaw in one spot_ mode when the collision cost of the safest action sequence is smaller than this threshold
-- `TIME_WEIGHT_FACTOR`: time-step weighting factor $\lambda$ 0.0: zero effect
-- `COLLISION_THRESHOLD` = 0.075 #0.2 #0.04 # threshold (compared to the safest action sequence) before checking goal_dir
+- `TIME_WEIGHT_FACTOR`: time-step weighting factor $\lambda$ ($\lambda = 0$: every future time step in the prediction horizon is weighted the same when calculating the collision cost for each primitive, $\lambda > 0$: nearer future time steps are weighted more)
+- `COLLISION_THRESHOLD`: the collision threshold $c_{th}$ (compared to the safest action sequence) to classify an action sequence as "safe". Lowering this value will lead to more conservative navigation behavior.
 
-# waypoint condition and what to do after reaching the waypoints
-WAYPOINT_FILE = 'waypoints/waypoint_front.txt'
-WAYPOINT_DISTANCE_THRESHOLD = 5.0
-WAYPOINT_YAW_THRESHOLD = np.deg2rad(180.0)
-ALLOW_YAW_AT_WAYPOINT = True
+#### Waypoint params
+- `WAYPOINT_FILE`: path to the file containing the list of waypoints (we provide some example waypoint files in the `waypoints` folder)
+- `WAYPOINT_DISTANCE_THRESHOLD`: distance to check if the waypoint has been reached (only in the `x-y` plane), unit: meters
+- `WAYPOINT_YAW_THRESHOLD`: yaw difference to check if the robot has finished _yaw in one spot_ action, unit: degrees
+- `ALLOW_YAW_AT_WAYPOINT`: allow the robot to _yaw in one spot_ to face the next waypoint when reaching a waypoint
 
-# Uncertainty-aware
-N_E = 1 # number of CPNs in the ensemble
-USE_UT = False #True
+#### Uncertainty-aware
+- `N_E`: the number of CPNs in the Deep Ensembles
+- `USE_UT`: use the Unscented Transform or not
 
-USE_ADDITIVE_GAUSSIAN_IMAGE_NOISE = False
-USE_ADDITIVE_GAUSSIAN_STATE_NOISE = False
+#### Noise parameters
+- `USE_ADDITIVE_GAUSSIAN_IMAGE_NOISE`: simulate additive Gaussian noise on the depth image
+- `USE_ADDITIVE_GAUSSIAN_STATE_NOISE`: simulate velocity noise on the robot's velocity estimate
+- `IMAGE_NOISE_FACTOR`: quadratic coefficient for the depth image noise model in [Link](https://ieeexplore.ieee.org/document/8768489) (value: 0 - 0.005)
+- `P_vx, P_vy, P_vz`: diagonal values of the velocity estimate's covariance matrix ($`diag([\sigma_{vx}^2, \sigma_{vy}^2, \sigma_{vz}^2])`$)
 
-# Depth image's noise
-IMAGE_NOISE_FACTOR = 0 # 0 - 0.005
-
-# Unscented Transform
-ALPHA = 1.0
-BETA = 2.0
-L = 3 # [v_x, v_y, v_z]
-K_UKF = 0.0 #3 - L 
-LAMBDA = (ALPHA**2) * (L + K_UKF) - L
-P_vx = 0.16
-P_vy = 0.16
-P_vz = 0.16
-N_SIGMA = 2*L + 1
-
-# A-ORACLE
-MAX_MASK_RANGE_EVALUATE = 10.0 # detection range
-MAX_METRICS_RANGE = 10.0 # metrics range
-INFOGAIN_THRESHOLD = 0.5
-TIMEOUT_TYPE = 2 # 0: after TIME_ALLOWED * T_STRAIGHT, switch to normal ORACLE
+#### A-ORACLE params
+- `TIMEOUT_TYPE`: timeout type for visually-attentive navigation task. switch to normal ORACLE 0 (after TIME_ALLOWED * T_STRAIGHT),
 # 1: (total_time_from_prev_wp + current_dist2goal / CMD_VELOCITY) < TIME_ALLOWED * T_STRAIGHT
 # 2: total_dist_from_prev_wp + current_dist2goal < TIME_ALLOWED * D_STRAIGHT
 TIME_ALLOWED = 2.0 #1.7 # >= 1.0
 
-SIM_USE_GRAYSCALE_FILTER = False
-# False: subcribe to SIM_MASK_TOPIC
-# True: subcribe to SIM_GRAYSCALE_TOPIC and perform cv2.inRange with below thresholds to create the detection mask
-MIN_PIXEL_VALUE = 100 # range for creating the mask in sim, used only when SIM_USE_GRAYSCALE_FILTER = True
-MAX_PIXEL_VALUE = 255
 
 ############### DATA COLLECTION PARAMS ###############
 
