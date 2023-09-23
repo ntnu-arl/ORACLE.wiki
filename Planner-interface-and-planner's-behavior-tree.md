@@ -31,7 +31,15 @@ The planner published the following topics (specified in `config.py`) to interfa
 
 You can use [this node](https://github.com/ntnu-arl/lmf_gazebo_models/blob/dd31ff13495e9f5548f5cbf7dd00235a6a82233f/rmf_sim/launch/rmf_sim.launch#L53-L67) to convert the `[SIM/ROBOT]_CMD_TOPIC` message to [RollPitchYawrateThrust message](http://docs.ros.org/en/indigo/api/mav_msgs/html/msg/RollPitchYawrateThrust.html) or [this node](https://github.com/ntnu-arl/lmf_launch/blob/fd378c8c821e573b33025029f94aaaec0724584d/launch/lmf_controller_apm.launch#L1-L11) to convert the `[SIM/ROBOT]_CMD_TOPIC` message to `/mavros/setpoint_velocity/cmd_vel_unstamped` message.
 
-Additionally, for visualization purpose, the following topics are also published:
+Additionally, for visualization purposes, the following topics are also published:
 
 - `TRAJECTORY_TOPIC` (specified in `config.py`): visualization of the trajectory endpoints, type `visualization_msgs/MarkerArray`, estimated roughly from the motion primitives library, the robot's initial state, and the [first-order dynamics models](https://github.com/ntnu-arl/ORACLE/wiki/Parameters#visualization).
 - `filtered_image`: depth image after pre-processing step to fill in missing depth pixels (only when [USE_D455_HOLE_FILLING = False](https://github.com/ntnu-arl/ORACLE/wiki/Parameters#use-image-pre-processing-step-in-the-real-robot))
+
+## Behavior Tree of the planner
+
+We implemented a _very naive_ implementation of the Behavior Tree in the core planning module. The overview of this Behaviour Tree is illustrated in the figure below.
+
+**TODO**: add a figure
+
+explain briefly
