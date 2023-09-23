@@ -44,7 +44,7 @@
 **TODO**: add an image
 
 #### Use image pre-processing step in the real robot?
-- `USE_D455_HOLE_FILLING`: turn off (False) or on (True) the image pre-preprocessing step in the real robot to fill in the missing pixels in the real-world depth images
+- `USE_D455_HOLE_FILLING`: turn off (True) or on (False) the image pre-preprocessing step in the real robot to fill in the missing pixels in the real-world depth images
 
 #### Collision cost
 - `DEADEND_COL_SCORE_THRESHOLD_HIGH`: when the collision cost of the safest action sequence is greater than this threshold, a dead-end is detected and we allow the robot to _yaw in one spot_ to find a new free direction
