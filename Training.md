@@ -1,10 +1,12 @@
 ## 1) Match the dynamics of your drone with the Gazebo model
 
-TODO
+Before training the prediction networks, you need to create a model of your robot in Gazebo and match the closed-loop responses of the low-level velocity/attitude controllers in [simulation](https://github.com/ntnu-arl/lmf_gazebo_models/blob/dd31ff13495e9f5548f5cbf7dd00235a6a82233f/rmf_sim/launch/rmf_sim.launch#L43-L74) with your real robot.
 
 ## 2) Generate training data
 
-TODO: add images of training envs for ORACLE and seVAE
+![data_collection](images/data_collection.png)
+
+Gazebo simulator is used to generate training data to predict collision events. An indicative Gazebo environment for collecting data for ORACLE is visualized on the left side of the above figure while the last line on the right side illustrates seVAE-ORACLE training environments with thin obstacles populated. Note that for seVAE-ORACLE, we also need to train the VAE with both real-world and simulated depth images, utilizing labeled semantic mask, as can be seen on the right side of the above image.
 
 Set `EVALUATE_MODE = False` and `RUN_IN_SIM = True` in `config.py` file.
 
