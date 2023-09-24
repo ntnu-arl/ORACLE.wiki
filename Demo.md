@@ -198,7 +198,7 @@ Please check [Simulation 3](https://github.com/ntnu-arl/ORACLE/wiki/Demo#simulat
 
 ## Simulation 5: A-ORACLE in art gallery environments in Gazebo
 
-![gallery_env](images/gazebo_gallery_env.png)
+<img src="images/gazebo_gallery_env.png" alt="gallery_env" width="600"/>
 
 In this simulation, we deploy A-ORACLE in art gallery environments for the visually attentive navigation task. A visual saliency detection method [Link](https://github.com/GeeeG/VOCUS2/tree/master) is deployed to provide the detection mask for A-ORACLE (intrinsic motivation). Both the CPN and the IPN will be utilized in this experiment to determine the best action sequence. We provide the world files of art gallery environments with different density levels (sparse, average, dense) in `rmf_sim/worlds/sim_vsep_..._env.world`, please update the `world_file` argument in `rmf_sim_saliency.launch` to choose the testing environment.
 
