@@ -4,7 +4,7 @@ Make sure that the [installation instructions](Installation) have been followed 
 
 For all simulations, you can see the network prediction visualized in rviz by setting `rviz_en` to `true` in `rmf_sim.launch`. The green markers correspond to the estimated trajectory endpoints of safe action sequences while the blue marker with an arrow denotes the estimated trajectory endpoint of the chosen action sequence.
 
-<img src="images/rviz_markers.png" alt="rviz_markers" width="700"/>
+<img src="images/rviz_markers.png" alt="rviz_markers" width="350"/>
 
 ## Simulation 1: ORACLE in obstacle-filled corridors in Gazebo
 
