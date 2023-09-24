@@ -31,5 +31,5 @@ For specific instructions please visit the respective pages:
 2. [Demo Simulation](Demo)
 3. [Experimental results](Experiments)
 4. [Parameters](Parameters)
-5. [Planner interface and planner's behavior tree](Interface and Behavior Tree)
+5. [Planner interface and planner's behavior tree](Interface-and-Behavior-Tree)
 6. [Training navigation policy for your own drone](Training)
