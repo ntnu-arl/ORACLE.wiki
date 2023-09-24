@@ -39,9 +39,9 @@
 - `ALPHA_V`: first-order approximation of the velocity controllers (obtained by discretizing the transfer function $\frac{1}{T_{vel} \times s + 1}$ with $T_{sampling} =$ `SKIP_STEP_GENERATE` $\times$ `DEPTH_TS` $\times ~0.1$)
 - `ALPHA_PSI`: first-order approximation of the yaw controller (obtained by discretizing the transfer function $\frac{1}{T_{yaw} \times s + 1}$ with $T_{sampling} =$ `SKIP_STEP_GENERATE` $\times$ `DEPTH_TS` $\times ~0.1$)
 
-**Note**: The green markers correspond to the estimated trajectory endpoints of the safe action sequences while the blue marker with an arrow denotes the estimated trajectory endpoint of the chosen action sequence.
+**Note**: The green markers correspond to the estimated trajectory endpoints of the safe action sequences while the blue marker denotes the estimated trajectory endpoint of the chosen action sequence.
 
-**TODO**: add an image
+<img src="images/rviz_markers.png" alt="rviz_markers" width="350"/>
 
 #### Use image pre-processing step in the real robot?
 - `USE_D455_HOLE_FILLING`: turn off (True) or on (False) the image pre-preprocessing step in the real robot to fill in the missing pixels in the real-world depth images
