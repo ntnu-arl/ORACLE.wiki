@@ -4,11 +4,11 @@ Make sure that the [installation instructions](Installation) have been followed 
 
 For all simulations, you can see the network prediction visualized in rviz by setting `rviz_en` to `true` in `rmf_sim.launch`. The green markers correspond to the estimated trajectory endpoints of safe action sequences while the blue marker with an arrow denotes the estimated trajectory endpoint of the chosen action sequence.
 
-TODO: add the image of CPN prediction (from IJRR)
+![rviz_markers](images/rviz_markers.png)
 
 ## Simulation 1: ORACLE in obstacle-filled corridors in Gazebo
 
-TODO: add the image of the corridor (from IJRR)
+![gazebo_corridor](images/gazebo_corridor_env.png)
 
 In the `config.py` file, set the following parameters
 ```
@@ -21,7 +21,7 @@ If using CPN's Tensorflow model for inference, set `COLLISION_USE_TENSORRT = Fal
 
 If using CPN's TensorRT model for inference (highly recommended since it will speed up the inference!), set `COLLISION_USE_TENSORRT = True` and update the path to the weight folders (containing .trt files) in `CPN_TRT_CHECKPOINT_PATH`. You can follow the instructions here [Link](https://github.com/ntnu-arl/ORACLE/wiki/Training#5-optimize-the-network-for-inference-speed-with-tensorrt-optional) to convert the provided .hdf5 files to .trt files. **Note**: for multi-GPU systems, you may need to `export CUDA_VISIBLE_DEVICES=0` to run TensorRT, otherwise you can get some runtime errors.
 
-We provide an example config file, `config_gazebo_corridor_oracle.py`, for this simulation in the `config_files` folder. You can just copy-paste its content to `config.py`.
+We provide an example config file, `config_gazebo_corridor_oracle.py`, for this simulation in the `config_files` folder****. You can just copy-paste its content to `config.py`.
 
 Change the `world_file` argument in `rmf_sim.launch` to choose the testing environment. We provide some testing environments in `rmf_sim/worlds/new_3_5m_5m_env[i].world`. An indicative environment is visualized in the above figure and has dimensions of $\text{width} \times \text{length} \times \text{height} = 60\times 100 \times 9~\textrm{m}$. Each such environment consists of two parts: the first part contains multiple cylinder-like obstacles with a diameter of about $1~\textrm{m}$, distributed according to a Poisson disc sampling with a density of $\delta_1=3.5~\textrm{m}$, and the second part includes obstacles with different shapes, also following a Poisson disc sampling with a density of $\delta_2=5~\textrm{m}$.
 
@@ -63,9 +63,9 @@ Run in one terminal (NOT in `conda` virtual environment)
 roslaunch rmf_sim rmf_sim.launch
 ```
 
-In another terminal, run the seVAE node (TODO: check with Mihir K)
+In another terminal, run the seVAE node (**TODO**: check with Mihir K)
 ```
-# conda activate ???
+# conda activate sevae_env
 python vae_node.py --sim=True
 ```
 
@@ -84,7 +84,9 @@ rosservice call /start_planner "{}"
 
 ## Simulation 3: ORACLE in Flightmare environments
 
-TODO: add Flightmare image (forest and object)
+[Flightmare](https://github.com/uzh-rpg/flightmare) is a quadrotor simulator developed by the RPG lab at the University of Zurich. It consists of two main components: a configurable rendering engine built on Unity and a flexible physics engine for dynamics simulation.
+
+![flightmare_env](images/flightmare_env.png)
 
 ### Setup Flighmare repo
 Follow the instructions here [Link](https://github.com/ntnu-arl/agile_autonomy/tree/oracle_integrate) to create and build the workspace for agile_autonomy. **Note**: please use the branch `oracle_integrate` of `agile_autonomy` to interface Flightmare with ORACLE. We modify the original `agile_autonomy` code base to collect more flight metrics and add noise to the ground-truth depth image and the robot's velocity estimate, as well as increase the default test trajectory length.
@@ -165,9 +167,9 @@ We provide an example config file, `config_flightmare_sevae_oracle.py`, for this
 
 **Note**: Please change the `EXPERT_FOLDER` in `config.py` to match the path to the `agile_autonomy/data_generation/data/` folder in your system.
 
-In another terminal, run the seVAE node (TODO: check with Mihir K, where to update the depth topic?)
+In another terminal, run the seVAE node (**TODO**: check with Mihir K, where to update the depth topic?)
 ```
-# conda activate ???
+# conda activate sevae_env
 python vae_node.py --sim=True
 ```
 
@@ -183,7 +185,7 @@ Lastly, call the service to start the planner as in [Simulation 1](https://githu
 
 ### How to run seVAE-ORACLE with Semi Global Matching (SGM) depth images in Flightmare
 
-To use seVAE-ORACLE with the SGM depth images, TODO: check with Mihir K where to update depth topic
+To use seVAE-ORACLE with the SGM depth images, **TODO**: check with Mihir K where to update depth topic
 
 Moreover, in `agile_autonomy/data_generation/agile_autonomy/parameters/flightmare_oracle.yaml`, update
 ```
@@ -196,9 +198,7 @@ Please check [Simulation 3](https://github.com/ntnu-arl/ORACLE/wiki/Demo#simulat
 
 ## Simulation 5: A-ORACLE in art gallery environments in Gazebo
 
-TODO: add image of env
-
-TODO: add image of example prediction
+![gallery_env](images/gazebo_gallery_env.png)
 
 In this simulation, we deploy A-ORACLE in art gallery environments for the visually attentive navigation task. A visual saliency detection method [Link](https://github.com/GeeeG/VOCUS2/tree/master) is deployed to provide the detection mask for A-ORACLE (intrinsic motivation). Both the CPN and the IPN will be utilized in this experiment to determine the best action sequence. We provide the world files of art gallery environments with different density levels (sparse, average, dense) in `rmf_sim/worlds/sim_vsep_..._env.world`, please update the `world_file` argument in `rmf_sim_saliency.launch` to choose the testing environment.
 
@@ -217,7 +217,7 @@ If using IPN's TensorRT model for inference (highly recommended since it will sp
 
 We provide an example config file, `config_gazebo_gallery_a_oracle.py`, for this simulation in the `config_files` folder. You can just copy-paste its content to `config.py`.
 
-Additionally, please enable (uncomment) the RGB camera_macro in `rmf_sim/rmf_sim/rotors/urdf/delta.gazebo`. TODO: update path when creating new rmf_sim repo.
+Additionally, please enable (uncomment) the RGB camera_macro [here](https://github.com/ntnu-arl/lmf_gazebo_models/blob/dd31ff13495e9f5548f5cbf7dd00235a6a82233f/rmf_sim/rotors/urdf/delta.gazebo#L49-L72).
 
 Run in one terminal (NOT in `conda` virtual environment)
 ```
@@ -236,7 +236,7 @@ Lastly, call the service to start the planner as in [Simulation 1](https://githu
 
 ## Simulation 6: A-ORACLE in subway environments in Gazebo
 
-TODO: add images of subway
+![subway_env](images/gazebo_subway_env.png)
 
 In this simulation, we deploy A-ORACLE in subway environments for the visually attentive navigation task. YOLO object detection method [Link](https://pjreddie.com/darknet/yolo/) is deployed to provide the detection mask for A-ORACLE (extrinsic motivation). Both the CPN and the IPN will be utilized in this experiment to determine the best action sequence. We provide the world files of subway environments where the objects of interest (red backpacks in this case) are placed randomly in `rmf_sim/worlds/urban_station_red_env....world`, please update the `world_file` argument in `rmf_sim.launch` to choose the testing environment.
 
@@ -251,7 +251,7 @@ Please follow the instructions in [Simulation 1](https://github.com/ntnu-arl/ORA
 
 We provide an example config file, `config_gazebo_subway_a_oracle.py`, for this simulation in the `config_files` folder. You can just copy-paste its content to `config.py`.
 
-Additionally, please enable (uncomment) the RGB camera_macro in `rmf_sim/rmf_sim/rotors/urdf/delta.gazebo`. TODO: update path when creating new rmf_sim repo.
+Additionally, please enable (uncomment) the RGB camera_macro [here](https://github.com/ntnu-arl/lmf_gazebo_models/blob/dd31ff13495e9f5548f5cbf7dd00235a6a82233f/rmf_sim/rotors/urdf/delta.gazebo#L49-L72).
 
 For running YOLO, please download the YOLO weight file from this [Link](https://drive.google.com/file/d/1NwWFtieJOcdtLECwzlA2eS_qN96iyXfB/view?usp=sharing) and place it in `darknet_ros/darknet_ros/yolo_network_config/weights/` folder. This is the weight that is trained for the DARPA Subterranean
 Challenge by Team CERBERUS [Link](https://www.science.org/doi/10.1126/scirobotics.abp9742).
@@ -276,18 +276,21 @@ python evaluate/evaluate.py
 
 Lastly, call the service to start the planner as in [Simulation 1](https://github.com/ntnu-arl/ORACLE/wiki/Demo#simulation-1-oracle-in-obstacle-filled-corridors-in-gazebo).
 
+## Let's make some noise!
+To evaluate the performance of the methods with velocity and/or depth image noise, you can set [these parameters](https://github.com/ntnu-arl/ORACLE/wiki/Parameters#noise-parameters) in `config.py`.
+
 ## Using custom world
 Any world file compatible with Gazebo can be used with the simulation setup as follows:
 - Add the following line to the world file:
     ```xml
     <plugin filename="librotors_gazebo_ros_interface_plugin.so" name="ros_interface_plugin"/>
     ```
-- Additionally, inside the `physics` tag of the world file, add [these lines](https://github.com/ntnu-arl/rmf_sim/blob/758fbb434f4614f428aa29daf7187e430df02612/rmf_sim/worlds/new_3_5m_5m_env1.world#L208-L210) **TODO** update hyperlink when create new repo
+- Additionally, inside the `physics` tag of the world file, add [these lines](https://github.com/ntnu-arl/lmf_gazebo_models/blob/main/rmf_sim/worlds/new_3_5m_5m_env1.world#L208-L210)
     ```xml
     <max_step_size>0.005</max_step_size>
     <real_time_factor>1.0</real_time_factor>
     <real_time_update_rate>200</real_time_update_rate>
     ```
 
-- Set the `world_file` parameter in the launch file as done [here](https://github.com/ntnu-arl/rmf_sim/blob/758fbb434f4614f428aa29daf7187e430df02612/rmf_sim/launch/rmf_sim.launch#L16). **TODO** update hyperlink when create new repo
-- Append the path to the models used in the world to the `GAZEBO_MODEL_PATH` as done [here](https://github.com/ntnu-arl/rmf_sim/blob/758fbb434f4614f428aa29daf7187e430df02612/rmf_sim/launch/rmf_sim.launch#L13). **TODO** update hyperlink when create new repo
+- Set the `world_file` parameter in the launch file as done [here](https://github.com/ntnu-arl/lmf_gazebo_models/blob/main/rmf_sim/launch/rmf_sim.launch#L16).
+- Append the path to the models used in the world to the `GAZEBO_MODEL_PATH` as done [here](https://github.com/ntnu-arl/lmf_gazebo_models/blob/main/rmf_sim/launch/rmf_sim.launch#L13).
