@@ -40,6 +40,6 @@ Additionally, for visualization purposes, the following topics are also publishe
 
 We implemented a _very naive_ implementation of the Behavior Tree in the core planning module. The overview of this Behaviour Tree is illustrated in the figure below.
 
-**TODO**: add a figure
+![behavior_tree](images/behavior_tree.png)
 
 explain briefly
