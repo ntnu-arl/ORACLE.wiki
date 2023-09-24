@@ -5,7 +5,7 @@ Welcome to the wiki for ORACLE-family of methods!
 This wiki will guide you through the installation and running of the package along with documentation of the package. 
 
 ## Method Overview
-A family of learning-based methods for (Visually-Attentive) Uncertainty-Aware Navigation is presented in this repo, including ORACLE, A-ORACLE, and seVAE-ORACLE. 
+A family of learning-based methods for (Visually-Attentive) Uncertainty-Aware Navigation is presented in this repo, including ORACLE, A-ORACLE, and [seVAE-ORACLE](https://arxiv.org/abs/2307.11522). 
 
 The problem considered in this work is that of autonomous uncertainty-aware and visually-attentive aerial robot navigation. The method explicitly assumes no access to the map of the environment (neither offline nor online) and no information for the robot position but only a partial state estimate of the robot combined with the real-time depth data and a 2D detection mask representing the interestingness of every region within an angle- and range-constrained sensor frustum. We assume that there is a global planner providing the 3D unit goal vector $\mathbf{n}^g_t$ to the robot (e.g., for exploration or inspection), possibly by having access to a topological map of the environment. Given the above, the focus is on designing a local safe navigation planner to head towards the goal vector and not only avoid obstacles (ORACLE and seVAE-ORACLE) but simultaneously pay attention to interesting areas (A-ORACLE).
 
@@ -31,5 +31,5 @@ For specific instructions please visit the respective pages:
 2. [Demo Simulation](Demo)
 3. [Experimental results](Experiments)
 4. [Parameters](Parameters)
-5. [Planner interface and planner's behavior tree](Interface)
+5. [Planner interface and planner's behavior tree](Interface and Behavior Tree)
 6. [Training navigation policy for your own drone](Training)
