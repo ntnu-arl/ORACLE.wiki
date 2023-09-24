@@ -2,7 +2,7 @@ To demonstrate the use of our methods, multiple demo scenarios involving the Lea
 
 Make sure that the [installation instructions](Installation) have been followed and the workspace is built.
 
-For all simulations, you can see the network prediction visualized in rviz by setting `rviz_en` to `true` in `rmf_sim.launch`. The green markers correspond to the estimated trajectory endpoints of safe action sequences while the blue marker with an arrow denotes the estimated trajectory endpoint of the chosen action sequence.
+For all simulations, you can see the network prediction visualized in rviz by setting `rviz_en` to `true` in `rmf_sim.launch`. The green markers correspond to the estimated trajectory endpoints of safe action sequences while the blue marker denotes the estimated trajectory endpoint of the chosen action sequence.
 
 <img src="images/rviz_markers.png" alt="rviz_markers" width="350"/>
 
@@ -84,7 +84,7 @@ rosservice call /start_planner "{}"
 
 ## Simulation 3: ORACLE in Flightmare environments
 
-[Flightmare](https://github.com/uzh-rpg/flightmare) is a quadrotor simulator developed by the RPG lab at the University of Zurich. It consists of two main components: a configurable rendering engine built on Unity and a flexible physics engine for dynamics simulation.
+[Flightmare](https://github.com/uzh-rpg/flightmare) is a quadrotor simulator developed by the RPG lab at the University of Zurich. It consists of two main components: a configurable rendering engine built on Unity and a flexible physics engine for dynamics simulation. Here, we evaluate our methods in the forest and object-filled environments provided by Flightmare, as illustrated below.
 
 ![flightmare_env](images/flightmare_env.png)
 
@@ -200,7 +200,7 @@ Please check [Simulation 3](https://github.com/ntnu-arl/ORACLE/wiki/Demo#simulat
 
 <img src="images/gazebo_gallery_env.png" alt="gallery_env" width="600"/>
 
-In this simulation, we deploy A-ORACLE in art gallery environments for the visually attentive navigation task. A visual saliency detection method [Link](https://github.com/GeeeG/VOCUS2/tree/master) is deployed to provide the detection mask for A-ORACLE (intrinsic motivation). Both the CPN and the IPN will be utilized in this experiment to determine the best action sequence. We provide the world files of art gallery environments with different density levels (sparse, average, dense) in `rmf_sim/worlds/sim_vsep_..._env.world`, please update the `world_file` argument in `rmf_sim_saliency.launch` to choose the testing environment.
+In this simulation, we deploy A-ORACLE in art gallery environments for the visually attentive navigation task, as can be seen in sub-figure 1 above. A visual saliency detection method [Link](https://github.com/GeeeG/VOCUS2/tree/master) is deployed to provide the detection mask for A-ORACLE (intrinsic motivation). The onboard RGB images and the corresponding detection masks are given in sub-figures 2-3b,c; 4a,b above. Both the CPN and the IPN will be utilized in this experiment to determine the best action sequence. The predictions of A-ORACLE in some indicative scenarios are described in sub-figure 2-3a. We provide the world files of art gallery environments with different density levels (sparse, average, dense) in `rmf_sim/worlds/sim_vsep_..._env.world`, please update the `world_file` argument in `rmf_sim_saliency.launch` to choose the testing environment.
 
 In the `config.py` file, set the following parameters
 ```
@@ -217,7 +217,7 @@ If using IPN's TensorRT model for inference (highly recommended since it will sp
 
 We provide an example config file, `config_gazebo_gallery_a_oracle.py`, for this simulation in the `config_files` folder. You can just copy-paste its content to `config.py`.
 
-Additionally, please enable (uncomment) the RGB camera_macro [here](https://github.com/ntnu-arl/lmf_gazebo_models/blob/dd31ff13495e9f5548f5cbf7dd00235a6a82233f/rmf_sim/rotors/urdf/delta.gazebo#L49-L72).
+Additionally, please enable (uncomment) the RGB camera_macro [here](https://github.com/ntnu-arl/lmf_gazebo_models/blob/main/rmf_sim/rotors/urdf/delta.gazebo#L49-L72).
 
 Run in one terminal (NOT in `conda` virtual environment)
 ```
@@ -238,7 +238,7 @@ Lastly, call the service to start the planner as in [Simulation 1](https://githu
 
 ![subway_env](images/gazebo_subway_env.png)
 
-In this simulation, we deploy A-ORACLE in subway environments for the visually attentive navigation task. YOLO object detection method [Link](https://pjreddie.com/darknet/yolo/) is deployed to provide the detection mask for A-ORACLE (extrinsic motivation). Both the CPN and the IPN will be utilized in this experiment to determine the best action sequence. We provide the world files of subway environments where the objects of interest (red backpacks in this case) are placed randomly in `rmf_sim/worlds/urban_station_red_env....world`, please update the `world_file` argument in `rmf_sim.launch` to choose the testing environment.
+In this simulation, we deploy A-ORACLE in subway environments for the visually attentive navigation task. YOLO object detection method [Link](https://pjreddie.com/darknet/yolo/) is deployed to provide the detection mask for A-ORACLE (extrinsic motivation). Both the CPN and the IPN will be utilized in this experiment to determine the best action sequence. We provide the world files of subway environments where the objects of interest (red backpacks in this case) are placed randomly in `rmf_sim/worlds/urban_station_red_env....world`, please update the `world_file` argument in `rmf_sim.launch` to choose the testing environment. An indicative environment as well as the resulting path from A-ORACLE are visualized in the above figure.
 
 In the `config.py` file, set the following parameters
 ```
@@ -251,7 +251,7 @@ Please follow the instructions in [Simulation 1](https://github.com/ntnu-arl/ORA
 
 We provide an example config file, `config_gazebo_subway_a_oracle.py`, for this simulation in the `config_files` folder. You can just copy-paste its content to `config.py`.
 
-Additionally, please enable (uncomment) the RGB camera_macro [here](https://github.com/ntnu-arl/lmf_gazebo_models/blob/dd31ff13495e9f5548f5cbf7dd00235a6a82233f/rmf_sim/rotors/urdf/delta.gazebo#L49-L72).
+Additionally, please enable (uncomment) the RGB camera_macro [here](https://github.com/ntnu-arl/lmf_gazebo_models/blob/main/rmf_sim/rotors/urdf/delta.gazebo#L49-L72).
 
 For running YOLO, please download the YOLO weight file from this [Link](https://drive.google.com/file/d/1NwWFtieJOcdtLECwzlA2eS_qN96iyXfB/view?usp=sharing) and place it in `darknet_ros/darknet_ros/yolo_network_config/weights/` folder. This is the weight that is trained for the DARPA Subterranean
 Challenge by Team CERBERUS [Link](https://www.science.org/doi/10.1126/scirobotics.abp9742).
