@@ -1,1 +1,1 @@
-![hello](https://drive.google.com/file/d/1h93-aImegArwX0_YwTMqr4bMmcSpMiVE/view?usp=sharing)
+[![oracle_explanation](images/ORACLE_diagram.png)](https://drive.google.com/file/d/1XF-gv4aAfxz3AMzRE8HPYS4oKfCU70UR/view?usp=sharing)
