@@ -27,6 +27,7 @@ images to mitigate the discrepancies between the real and simulated depth images
 The below video explains the functionality overview of seVAE-ORACLE.
 
 
+https://github.com/ntnu-arl/ORACLE/assets/42846115/56c4f14d-4628-48b4-a5ce-e57fcdd97071
 
 ![seVAE_overview](images/seVAE_ORACLE_diagram.png)
 
