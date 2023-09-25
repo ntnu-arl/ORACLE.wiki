@@ -13,7 +13,7 @@ The problem considered in this work is that of autonomous uncertainty-aware and 
 
 The below video explains the functionality overview of ORACLE and A-ORACLE:
  
-https://github.com/ntnu-arl/ORACLE/assets/42846115/de072746-c6b0-47df-bd4c-6b11508956f4
+https://github.com/ntnu-arl/ORACLE/assets/42846115/8ee96b55-ac36-4b65-a6ce-e9a680ebf25f
 
 ![ORACLE_overview](images/ORACLE_diagram.png)
 
