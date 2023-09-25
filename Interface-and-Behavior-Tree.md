@@ -36,10 +36,24 @@ Additionally, for visualization purposes, the following topics are also publishe
 - `TRAJECTORY_TOPIC` (specified in `config.py`): visualization of the trajectory endpoints, type `visualization_msgs/MarkerArray`, estimated roughly from the motion primitives library, the robot's initial state, and the [first-order dynamics models](https://github.com/ntnu-arl/ORACLE/wiki/Parameters#visualization).
 - `filtered_image`: depth image after pre-processing step to fill in missing depth pixels (only when [USE_D455_HOLE_FILLING = False](https://github.com/ntnu-arl/ORACLE/wiki/Parameters#use-image-pre-processing-step-in-the-real-robot))
 
-## Behavior Tree of the planner
+## Behavior Tree of The Planner
 
-We implemented a _very naive_ implementation of the Behavior Tree in the core planning module. The overview of this Behaviour Tree is illustrated in the figure below.
+We realized a _very naive_ implementation of the Behavior Tree for the navigation task in the `config.py`. The overview of this Behaviour Tree is illustrated in the figure below.
 
 ![behavior_tree](images/behavior_tree.png)
 
-explain briefly
+### Deadend action
+
+![deadend](images/deadend_action.png)
+
+### Reach-goal action
+
+![reach_goal](images/reach_goal_action.png)
+
+### Goal_dir_service action
+
+![goal_dir](images/goal_dir_action.png)
+
+### Timeout action
+
+![deadend](images/timeout_action.png)
