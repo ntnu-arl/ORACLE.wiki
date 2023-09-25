@@ -44,16 +44,16 @@ We realized a _very naive_ implementation of the Behavior Tree for the navigatio
 
 ### Deadend action
 
-![deadend](images/deadend_action.png)
+<img src="images/deadend_action.png" alt="deadend" width="450"/>
 
 ### Reach-goal action
 
-![reach_goal](images/reach_goal_action.png)
+<img src="images/reach_goal_action.png" alt="reach_goal" width="450"/>
 
 ### Goal_dir_service action
 
-![goal_dir](images/goal_dir_action.png)
+<img src="images/goal_dir_action.png" alt="goal_dir" width="450"/>
 
 ### Timeout action
 
-![deadend](images/timeout_action.png)
+<img src="images/timeout_action.png" alt="timeout" width="450"/>
