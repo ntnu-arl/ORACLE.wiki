@@ -67,6 +67,12 @@ python train/training.py --training_type=2 --train_tf_folder=path_to_folder --va
 
 If `--train_tf_folder` or `--validate_tf_folder` or `--model_save_path` is not specified, the default path in `common_flags.py` is used.
 
+**Note**: you can view the training/validation losses and metrics by running
+```
+# conda activate oracle_env
+tensorboard --logdir=logs
+```
+
 ## 5) Optimize the network for inference speed (with TensorRT, optional)
 
 **Note**: For multi-GPU systems, you may need to `export CUDA_VISIBLE_DEVICES=0` to run TensorRT, otherwise you can get some runtime errors.
