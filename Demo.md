@@ -1,4 +1,4 @@
-To demonstrate the use of our methods, multiple demo scenarios involving the Learning-based Micro Flyer (LMF) aerial robot have been created in simulation.
+To demonstrate the use of our methods, multiple demo scenarios involving the Learning-based Micro Flyer (LMF) aerial robot have been created in simulation. It is noted that our provided weights are trained with the depth image and detection mask having the resolution of $480 \times 270$ and field of view of $[87,58]^\circ$
 
 Make sure that the [installation instructions](Installation) have been followed and the workspace is built.
 
@@ -56,7 +56,7 @@ If using CPN's Tensorflow model for inference, set `COLLISION_USE_TENSORRT = Fal
 
 If using CPN's TensorRT model for inference (highly recommended since it will speed up the inference!), set `COLLISION_USE_TENSORRT = True` and update the path to the weight folders (containing .trt files) in `seVAE_CPN_TRT_CHECKPOINT_PATH`. You can follow the instructions here [Link](https://github.com/ntnu-arl/ORACLE/wiki/Training#5-optimize-the-network-for-inference-speed-with-tensorrt-optional) to convert the provided .hdf5 files to .trt files. **Note**: for multi-GPU systems, you may need to `export CUDA_VISIBLE_DEVICES=0` to run TensorRT, otherwise you can get some runtime errors.
 
-We provide an example config file, `config_gazebo_corridor_sevae_oracle.py`, for this simulation in the `config_files` folder. You can just copy-paste its content to `config.py`.
+We provide example config files, `config_gazebo_corridor_sevae_oracle_naive.py` (Tensorflow inference + no Ensemble or Unscented Transform) and `config_gazebo_corridor_sevae_oracle.py` (TensorRT inference + Deep Ensembles + Unscented Transform), for this simulation in the `config_files` folder. You can just copy-paste their contents to `config.py`.
 
 Run in one terminal (NOT in `conda` virtual environment)
 ```
@@ -168,14 +168,14 @@ RUN_IN_SIM = True
 SIM_USE_FLIGHTMARE = True
 ```
 
-We provide an example config file, `config_flightmare_sevae_oracle.py`, for this simulation in the `config_files` folder. You can just copy-paste its content to `config.py`.
+We provide example config files, `config_flightmare_sevae_oracle_naive.py` (Tensorflow inference + no Ensemble or Unscented Transform) and `config_flightmare_sevae_oracle.py` (TensorRT inference + Ensemble + Unscented Transform), for this simulation in the `config_files` folder. You can just copy-paste its content to `config.py`.
 
 **Note**: Please change the `EXPERT_FOLDER` in `config.py` to match the path to the `agile_autonomy/data_generation/data/` folder in your system.
 
 In another terminal, run the seVAE node (**TODO**: TO BE UPDATED)
 ```
 # conda activate sevae_env
-python vae_node.py --sim=True
+python vae_node.py --sim=True --sim_use_flightmare=True
 ```
 
 In a separate terminal, execute the CPN node
