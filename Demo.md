@@ -259,7 +259,7 @@ RUN_IN_SIM = True
 
 Please follow the instructions in [Simulation 1](https://github.com/ntnu-arl/ORACLE/wiki/Demo#simulation-1-oracle-in-obstacle-filled-corridors-in-gazebo) and [Simulation 5](https://github.com/ntnu-arl/ORACLE/wiki/Demo#simulation-5-a-oracle-in-gallery-environments-in-gazebo) to choose the inference type for CPN and IPN.
 
-We provide an example config file, `config_gazebo_subway_a_oracle.py`, for this simulation in the `config_files` folder. You can just copy-paste its content to `config.py`.
+We provide example config files, `config_gazebo_subway_a_oracle_naive.py` (Tensorflow inference + no Ensemble or Unscented Transform) and `config_gazebo_subway_a_oracle.py` (TensorRT inference + Deep Ensembles + Unscented Transform), for this simulation in the `config_files` folder. You can just copy-paste their contents to `config.py`.
 
 Additionally, please enable (uncomment) the RGB camera_macro [here](https://github.com/ntnu-arl/lmf_gazebo_models/blob/main/rmf_sim/rotors/urdf/delta.gazebo#L49-L72).
 
