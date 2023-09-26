@@ -24,7 +24,7 @@
 - `PLANNING_HORIZONTAL_FOV`: horizontal FOV of the MPL (in inference phase), unit: degrees
 - `PLANNING_VERTICAL_FOV`: vertical FOV of the MPL (in inference phase), unit: degrees
 - `STEPS_TO_REPLAN`: replan after receiving ... depth images
-- `CMD_VELOCITY`: forward velocity (in the current implementation, all the primitives in the MPL have the same forward velocity though this's not a requirement of the methods)
+- `CMD_VELOCITY`: forward velocity (in the current implementation, all the primitives in the MPL have the same forward velocity though this's not a requirement of the methods). Note: `CMD_VELOCITY` should be less than `VEL_MAX = MAX_RANGE / (ACTION_HORIZON * SKIP_STEP_GENERATE * DEPTH_TS)`
 - `NUM_VEL_X`: the number of discrete forward velocities in the MPL (only 1 is supported now)
 - `NUM_VEL_Z`: the number of discrete vertical velocities in the MPL
 - `NUM_YAW`: the number of discrete steering angles in the MPL
