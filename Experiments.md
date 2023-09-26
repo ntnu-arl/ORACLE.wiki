@@ -3,5 +3,5 @@ An extensive set of real-world experiments are conducted to verify the performan
 - seVAE-ORACLE's under-canopy missions in a dense forest near EVO, Finland
 - A-ORACLE's attentive navigation operations in an industrial silo tank in Trondheim, Norway
 
-https://github.com/ntnu-arl/ORACLE/assets/42846115/a37555c2-529f-478d-8a11-c37ed2e4d238
+https://github.com/ntnu-arl/ORACLE/assets/42846115/add154e7-d649-4bf7-af30-483199c6061b
 
