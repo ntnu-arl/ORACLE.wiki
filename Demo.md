@@ -21,7 +21,7 @@ If using CPN's Tensorflow model for inference, set `COLLISION_USE_TENSORRT = Fal
 
 If using CPN's TensorRT model for inference (highly recommended since it will speed up the inference!), set `COLLISION_USE_TENSORRT = True` and update the path to the weight folders (containing .trt files) in `CPN_TRT_CHECKPOINT_PATH`. You can follow the instructions here [Link](https://github.com/ntnu-arl/ORACLE/wiki/Training#5-optimize-the-network-for-inference-speed-with-tensorrt-optional) to convert the provided .hdf5 files to .trt files. **Note**: for multi-GPU systems, you may need to `export CUDA_VISIBLE_DEVICES=0` to run TensorRT, otherwise you can get some runtime errors.
 
-We provide an example config file, `config_gazebo_corridor_oracle.py`, for this simulation in the `config_files` folder****. You can just copy-paste its content to `config.py`.
+We provide an example config file, `config_gazebo_corridor_oracle.py`, for this simulation in the `config_files` folder. You can just copy-paste its content to `config.py`.
 
 Change the `world_file` argument in `rmf_sim.launch` to choose the testing environment. We provide some testing environments in `rmf_sim/worlds/new_3_5m_5m_env[i].world`. An indicative environment is visualized in the above figure and has dimensions of $\text{width} \times \text{length} \times \text{height} = 60\times 100 \times 9~\textrm{m}$. Each such environment consists of two parts: the first part contains multiple cylinder-like obstacles with a diameter of about $1~\textrm{m}$, distributed according to a Poisson disc sampling with a density of $\delta_1=3.5~\textrm{m}$, and the second part includes obstacles with different shapes, also following a Poisson disc sampling with a density of $\delta_2=5~\textrm{m}$.
 
