@@ -21,7 +21,7 @@ If using CPN's Tensorflow model for inference, set `COLLISION_USE_TENSORRT = Fal
 
 If using CPN's TensorRT model for inference (highly recommended since it will speed up the inference!), set `COLLISION_USE_TENSORRT = True` and update the path to the weight folders (containing .trt files) in `CPN_TRT_CHECKPOINT_PATH`. You can follow the instructions here [Link](https://github.com/ntnu-arl/ORACLE/wiki/Training#5-optimize-the-network-for-inference-speed-with-tensorrt-optional) to convert the provided .hdf5 files to .trt files. **Note**: for multi-GPU systems, you may need to `export CUDA_VISIBLE_DEVICES=0` to run TensorRT, otherwise you can get some runtime errors.
 
-We provide an example config file, `config_gazebo_corridor_oracle.py`, for this simulation in the `config_files` folder. You can just copy-paste its content to `config.py`.
+We provide 2 example config files, `config_gazebo_corridor_oracle_naive.py` (Tensorflow inference + 1 CPN + no Unscented Transform) and `config_gazebo_corridor_oracle.py` (TensorRT inference + Deep Ensembles + Unscented Transform), for this simulation in the `config_files` folder. You can just copy-paste their contents to `config.py`.
 
 Change the `world_file` argument in `rmf_sim.launch` to choose the testing environment. We provide some testing environments in `rmf_sim/worlds/new_3_5m_5m_env[i].world`. An indicative environment is visualized in the above figure and has dimensions of $\text{width} \times \text{length} \times \text{height} = 60\times 100 \times 9~\textrm{m}$. Each such environment consists of two parts: the first part contains multiple cylinder-like obstacles with a diameter of about $1~\textrm{m}$, distributed according to a Poisson disc sampling with a density of $\delta_1=3.5~\textrm{m}$, and the second part includes obstacles with different shapes, also following a Poisson disc sampling with a density of $\delta_2=5~\textrm{m}$.
 
@@ -89,10 +89,15 @@ rosservice call /start_planner "{}"
 ![flightmare_env](images/flightmare_env.png)
 
 ### Setup Flighmare repo
-Follow the instructions here [Link](https://github.com/ntnu-arl/agile_autonomy/tree/oracle_integrate) to create and build the workspace for agile_autonomy. **Note**: please use the branch `oracle_integrate` of `agile_autonomy` to interface Flightmare with ORACLE. We modify the original `agile_autonomy` code base to collect more flight metrics and add noise to the ground-truth depth image and the robot's velocity estimate, as well as increase the default test trajectory length.
+Follow the instructions here [Link](https://github.com/ntnu-arl/agile_autonomy/tree/oracle_integrate) to create and build the workspace for agile_autonomy. 
+
+**Note**: 
+- please use the branch `oracle_integrate` of `agile_autonomy` to interface Flightmare with ORACLE. We modify the original `agile_autonomy` code base to collect more flight metrics and add noise to the ground-truth depth image and the robot's velocity estimate, as well as increase the default test trajectory length.
 ```
-git clone git@github.com:uzh-rpg/agile_autonomy.git -b oracle_integrate
+git clone git@github.com:ntnu-arl/agile_autonomy.git -b oracle_integrate
 ```
+
+- As mentioned [here](https://github.com/uzh-rpg/agile_autonomy/issues/66), you need to install Open3D v0.9.0 to build `agile_autonomy` workspace successfully.
 
 ### Launch Flightmare
 
