@@ -63,7 +63,7 @@ Run in one terminal (NOT in `conda` virtual environment)
 roslaunch rmf_sim rmf_sim.launch
 ```
 
-In another terminal, run the seVAE node (**TODO**: check with Mihir K)
+In another terminal, run the seVAE node (**TODO**: TO BE UPDATED)
 ```
 # conda activate sevae_env
 python vae_node.py --sim=True
@@ -118,7 +118,7 @@ SIM_USE_FLIGHTMARE = True
 SIM_DEPTH_TOPIC = '/delta/agile_autonomy/unity_depth'
 ```
 
-We provide an example config file, `config_flightmare_oracle.py`, for this simulation in the `config_files` folder. You can just copy-paste its content to `config.py`.
+We provide example config files, `config_flightmare_oracle_naive.py` (Tensorflow inference + no Ensemble or Unscented Transform) and `config_flightmare_oracle.py` (TensorRT inference + Ensemble + Unscented Transform), for this simulation in the `config_files` folder. You can just copy-paste their contents to `config.py`.
 
 **Note**: Please change the `EXPERT_FOLDER` in `config.py` to match the path to the `agile_autonomy/data_generation/data/` folder in your system.
 
@@ -172,7 +172,7 @@ We provide an example config file, `config_flightmare_sevae_oracle.py`, for this
 
 **Note**: Please change the `EXPERT_FOLDER` in `config.py` to match the path to the `agile_autonomy/data_generation/data/` folder in your system.
 
-In another terminal, run the seVAE node (**TODO**: check with Mihir K, where to update the depth topic?)
+In another terminal, run the seVAE node (**TODO**: TO BE UPDATED)
 ```
 # conda activate sevae_env
 python vae_node.py --sim=True
@@ -220,13 +220,18 @@ If using IPN's Tensorflow model for inference, set `INFOGAIN_USE_TENSORRT = Fals
 
 If using IPN's TensorRT model for inference (highly recommended since it will speed up the inference!), set `INFOGAIN_USE_TENSORRT = True` and update the path to the weight folder (containing .trt files) in `IPN_TRT_CHECKPOINT_PATH`. You can follow the instructions here [Link](https://github.com/ntnu-arl/ORACLE/wiki/Training#5-optimize-the-network-for-inference-speed-with-tensorrt-optional) to convert the provided .hdf5 files to .trt files. **Note**: for multi-GPU systems, you may need to `export CUDA_VISIBLE_DEVICES=0` to run TensorRT, otherwise you can get some runtime errors.
 
-We provide an example config file, `config_gazebo_gallery_a_oracle.py`, for this simulation in the `config_files` folder. You can just copy-paste its content to `config.py`.
+We provide example config files, `config_gazebo_gallery_a_oracle_naive.py` (Tensorflow inference + no Ensemble or Unscented Transform) and `config_gazebo_gallery_a_oracle.py` (TensorRT inference + Deep Ensembles + Unscented Transform), for this simulation in the `config_files` folder. You can just copy-paste their contents to `config.py`.
 
 Additionally, please enable (uncomment) the RGB camera_macro [here](https://github.com/ntnu-arl/lmf_gazebo_models/blob/main/rmf_sim/rotors/urdf/delta.gazebo#L49-L72).
 
 Run in one terminal (NOT in `conda` virtual environment)
 ```
 roslaunch rmf_sim rmf_sim_saliency.launch
+```
+
+Optionally, for visualization of the waypoints, type (remember to update the path to the waypoint file in the script)
+```
+python visualize/waypoint_publisher_gallery.py
 ```
 
 In another terminal, run
