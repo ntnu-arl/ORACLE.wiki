@@ -41,6 +41,8 @@ In another terminal, run
 python process/data_processing.py --load_path=path_to_folder --save_tf_path=path_to_folder
 ``` 
 
+**Note**: Code to process the training data for seVAE-ORACLE is to be updated!
+
 If `--load_path` or `--save_tf_path` is not specified, the default path in `common_flags.py` is used. \
 The tfrecord files created from `data_processing.py` are saved in `save_tf_path`. \
 Split the tfrecord files into 2 folders for training and validation (80/20 ratio).
