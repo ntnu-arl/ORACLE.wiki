@@ -194,7 +194,7 @@ Lastly, call the service to start the planner as in [Simulation 1](https://githu
 
 ### How to run seVAE-ORACLE with Semi Global Matching (SGM) depth images in Flightmare
 
-To use seVAE-ORACLE with the SGM depth images, **TODO**: check with Mihir K where to update depth topic
+To use seVAE-ORACLE with the SGM depth images, please update the depth image topic [here](https://github.com/ntnu-arl/sevae/blob/f7c6e680860e679f3f72ef07f9cb30540c302b26/sevae/inference/src/vae_node.py#L40)
 
 Moreover, in `agile_autonomy/data_generation/agile_autonomy/parameters/flightmare_oracle.yaml`, update
 ```
