@@ -82,6 +82,8 @@ Wait until you see the green text `START planner` printed out in the second term
 rosservice call /start_planner "{}"
 ```
 
+**Note**: you can view the `\decoded_image` topic in RViz to see the reconstructed image from seVAE decoder.
+
 ## Simulation 3: ORACLE in Flightmare environments
 
 [Flightmare](https://github.com/uzh-rpg/flightmare) is a quadrotor simulator developed by the RPG lab at the University of Zurich. It consists of two main components: a configurable rendering engine built on Unity and a flexible physics engine for dynamics simulation. Here, we evaluate our methods in the forest and object-filled environments provided by Flightmare, as illustrated below.
