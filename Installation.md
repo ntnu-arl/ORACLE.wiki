@@ -25,6 +25,8 @@ cd lmf_sim_ws/src/planning/ORACLE/
 pip install -r requirements_cuda10_1.txt 
 ```
 
+**Note**: It's ok if you receive some error messages related to pip dependency for `open3d, ray, stable-baselines3`
+
 If you have CUDA 10.1 - cudnn 7.6, follow the instructions [Here](https://docs.nvidia.com/deeplearning/tensorrt/archives/tensorrt-601/tensorrt-install-guide/index.html#installing-tar) to install the TensorRT 6.0.1 python3 wheel file in `oracle_env`
 
 If you would like to try out seVAE-ORACLE, install additional Python packages in `oracle_env` from [seVAE repo](https://github.com/ntnu-arl/sevae)
