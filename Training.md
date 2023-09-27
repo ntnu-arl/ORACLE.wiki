@@ -100,6 +100,8 @@ python3 optimize/convert_keras_rnn_to_tensorrt_engine_sevae.py --checkpoint_path
 
 ### Attentive ORACLE
 
+**Note**: The optimize scripts for the IPN are only verified with CUDA 10.1 + cuDNN 7.6 + TensorRT 6.0.1 or CUDA 10.2 + cuDNN 8.0 + TensorRT 7.1.3 (Jetpack 4.4). You may receive `cuda error` message with other setup. In that case, please use Tensorflow inference for the IPN (set `INFOGAIN_USE_TENSORRT = False` in `config.py`)
+
 ```
 # conda activate oracle_env
 python3 optimize/convert_keras_infogain_cnn_to_tensorrt_engine.py --checkpoint_path=PATH_TO_HDF5_FILE
