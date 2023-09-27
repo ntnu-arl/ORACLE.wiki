@@ -2,7 +2,7 @@ To demonstrate the use of our methods, multiple demo scenarios involving the Lea
 
 Make sure that the [installation instructions](Installation) have been followed and the workspace is built.
 
-For all simulations, you can see the network prediction visualized in rviz by setting `rviz_en` to `true` in `rmf_sim.launch`. The green markers correspond to the estimated trajectory endpoints of safe action sequences while the blue marker denotes the estimated trajectory endpoint of the chosen action sequence.
+For all simulations, you can see the network prediction visualized in rviz by setting `rviz_en` to `true` in [rmf_sim.launch](https://github.com/ntnu-arl/lmf_gazebo_models/blob/main/rmf_sim/launch/rmf_sim.launch#L9). The green markers correspond to the estimated trajectory endpoints of safe action sequences while the blue marker denotes the estimated trajectory endpoint of the chosen action sequence.
 
 <img src="images/rviz_markers.png" alt="rviz_markers" width="350"/>
 
