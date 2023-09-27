@@ -63,9 +63,10 @@ Run in one terminal (NOT in `conda` virtual environment)
 roslaunch rmf_sim rmf_sim.launch
 ```
 
-In another terminal, run the seVAE node (**TODO**: TO BE UPDATED)
+In another terminal, run the seVAE node
 ```
-# conda activate sevae_env
+# conda activate oracle_env
+cd PATH_TO_lmf_sim_ws/src/planning/sevae/sevae/inference/src
 python vae_node.py --sim=True
 ```
 
@@ -174,9 +175,10 @@ We provide example config files, `config_flightmare_sevae_oracle_naive.py` (Tens
 
 **Note**: Please change the `EXPERT_FOLDER` in `config.py` to match the path to the `agile_autonomy/data_generation/data/` folder in your system.
 
-In another terminal, run the seVAE node (**TODO**: TO BE UPDATED)
+In another terminal, run the seVAE node
 ```
-# conda activate sevae_env
+# conda activate oracle_env
+cd PATH_TO_lmf_sim_ws/src/planning/sevae/sevae/inference/src
 python vae_node.py --sim=True --sim_use_flightmare=True
 ```
 
