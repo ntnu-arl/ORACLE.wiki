@@ -107,6 +107,7 @@ To launch Flightmare, open a terminal and type
 ```
 cd agile_autonomy_ws
 source catkin_aa/devel/setup.bash
+source PATH_TO_ros_stuff_ws/devel/setup.bash # only if your ROS version < Noetic
 roslaunch agile_autonomy simulation_oracle.launch
 ```
 
