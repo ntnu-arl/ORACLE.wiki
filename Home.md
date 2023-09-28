@@ -1,4 +1,4 @@
-# (Visually-Attentive) Uncertainty-Aware Navigation Using Deep Neural Networks
+# ORACLE: Library of Deep Learning-based Safe Navigation Methods
 
 Welcome to the wiki for ORACLE-family of methods!
 
