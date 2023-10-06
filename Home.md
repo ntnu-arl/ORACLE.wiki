@@ -34,7 +34,7 @@ https://github.com/ntnu-arl/ORACLE/assets/42846115/56c4f14d-4628-48b4-a5ce-e57fc
 The algorithmic architecture of seVAE-ORACLE: we propose a modularized approach involving the seVAE and the Collision Prediction Network (CPN). The seVAE encodes the input depth image $`\mathbf{x}_t`$ into the latent representation $`\boldsymbol{\mu}_t`$ which is used by the CPN to predict the collision scores $`\hat{\mathbf{c}}^{col}_{t+1:t+T+1}`$ for each action sequence $`\mathbf{a}_{t:t+T}`$ in the motion primitives library. Notably, the seVAE is trained with both real-world and simulated depth images to compress the input data, while preserving semantically-labeled thin obstacles and handling invalid pixels in the depth sensor's output. Furthermore, the method utilizes $`N_{\Sigma}`$ sigma points calculated based on $`\mathbf{s}_t`$ and $`\boldsymbol{\Sigma}_t`$ and an ensemble of CPNs to calculate the uncertainty-aware collision score $`\hat{c}^{uac}`$.
 
 ## Acknowledgements
-This open-source release is based upon work supported by a) the **Research Council of Norway project SENTIENT** (Project No. 321435), and b) the **Air Force Office of Scientific Research** under award number FA8655-21-1-7033.
+This open-source release is based upon work supported by a) the **Research Council of Norway project SENTIENT** (Project No. 321435), b) the **Air Force Office of Scientific Research** under award number FA8655-21-1-7033, and c) the **Horizon Europe project DIGIFOREST** (EC 101070405). 
 
 ## Contents
 For specific instructions please visit the respective pages:
