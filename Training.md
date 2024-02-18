@@ -28,9 +28,10 @@ If `--save_path` is not specified, the default path in `common_flags.py` is used
 
 ## 3) Process the training data
 
+### ORACLE and A-ORACLE
 Set `TRAIN_INFOGAIN = False` (for generating ORACLE data) or `True` (for labeling A-ORACLE data with Voxblox) in `config.py` file.
 
-If labeling data for A-ORACLE, we need to run in one terminal (NO need to run this for ORACLE or seVAE-ORACLE)
+If labeling data for A-ORACLE, we need to run in one terminal (NO need to run this for ORACLE)
 ```
 roslaunch voxblox_ros voxblox_gazebo.launch
 ```
@@ -39,9 +40,16 @@ In another terminal, run
 ```
 # conda activate oracle_env
 python process/data_processing.py --load_path=path_to_folder --save_tf_path=path_to_folder
-``` 
+```
 
-**Note**: Code to process the training data for seVAE-ORACLE is to be updated!
+### seVAE-ORACLE
+Run the script in seVAE [repo](https://github.com/ntnu-arl/sevae) to create the `di_latent.p` and `di_flipped_latent.p` pickle files. Put the latent pickles in the same folder as the other pickle files in [step 2](https://github.com/ntnu-arl/ORACLE/wiki/Training#2-generate-training-data) above.
+
+Then run
+```
+# conda activate oracle_env
+python process/data_processing_sevae.py --load_path=path_to_folder --save_tf_path=path_to_folder
+```
 
 If `--load_path` or `--save_tf_path` is not specified, the default path in `common_flags.py` is used. \
 The tfrecord files created from `data_processing.py` are saved in `save_tf_path`. \
