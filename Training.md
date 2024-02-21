@@ -43,7 +43,7 @@ python process/data_processing.py --load_path=path_to_folder --save_tf_path=path
 ```
 
 ### seVAE-ORACLE
-Run the script in seVAE [repo](https://github.com/ntnu-arl/sevae) to create the `di_latent.p` and `di_flipped_latent.p` pickle files. Put the latent pickles in the same folder as the other pickle files in [step 2](https://github.com/ntnu-arl/ORACLE/wiki/Training#2-generate-training-data) above.
+Run the script in seVAE [repo](https://github.com/ntnu-arl/sevae/blob/main/sevae/utils/create_latent_pickles_from_ORACLE_datasets.py) to create the `di_latent.p` and `di_flipped_latent.p` pickle files. Put the latent pickles in the same folder as the other pickle files in [step 2](https://github.com/ntnu-arl/ORACLE/wiki/Training#2-generate-training-data) above.
 
 Then run
 ```
