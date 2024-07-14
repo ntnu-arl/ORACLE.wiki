@@ -155,3 +155,19 @@ Wait until you see the green text `START planner` printed out in the second term
 ```
 rosservice call /start_planner "{}"
 ```
+
+### In the real robot (see more info about the robot [here](https://github.com/ntnu-arl/lmf_gazebo_models))
+
+Follow the instructions here: [LMF_ws](https://github.com/ntnu-arl/lmf_ws) to set up the software in the real robot.
+
+Set `RUN_IN_SIM = False` in `config.py` file. Run
+```
+# conda activate oracle_env
+source PATH_TO_lmf_ws/devel/setup.bash
+python evaluate/evaluate.py
+```
+
+Wait until you see the green text `START planner` printed out in your terminal, then call the service to start the planner
+```
+rosservice call /start_planner "{}"
+```
